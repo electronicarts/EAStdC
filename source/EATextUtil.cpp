@@ -1699,7 +1699,7 @@ static void BoyerMooreBadCharacterCalc(const char* pPattern, int nPatternLength,
 		pAlphabetBuffer[i] = nPatternLength;
 
 	for(i = 0; i < (nPatternLength - 1); ++i)
-		pAlphabetBuffer[(int)pPattern[i]] = (nPatternLength - i) - 1;
+		pAlphabetBuffer[(unsigned char)pPattern[i]] = (nPatternLength - i) - 1;
 }
 
 
@@ -1792,7 +1792,7 @@ EASTDC_API int BoyerMooreSearch(const char* pPattern, int nPatternLength, const 
 		{
 			const int v          = nPatternLength - 1 - i;
 			const int turboShift = u - v;
-			const int bcShift    = pAlphabetBuffer[(int)pSearchString[i + j]] - nPatternLength + 1 + i;
+			const int bcShift    = pAlphabetBuffer[(unsigned char)pSearchString[i + j]] - nPatternLength + 1 + i;
 			shift                = EATEXTUTIL_MAX(turboShift, bcShift);
 			shift                = EATEXTUTIL_MAX(shift, pPatternBuffer1[i]);
 
@@ -1800,8 +1800,6 @@ EASTDC_API int BoyerMooreSearch(const char* pPattern, int nPatternLength, const 
 				u = EATEXTUTIL_MIN(nPatternLength - shift, v);
 			else
 			{
-				if(turboShift < bcShift)
-					shift = EATEXTUTIL_MAX(shift, u + 1);
 				u = 0;
 			}
 		}
